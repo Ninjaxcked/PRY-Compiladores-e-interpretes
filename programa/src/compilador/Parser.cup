@@ -1,0 +1,13 @@
+/*
+ * Parser.cup  -  PLANTILLA MINIMA (solo para generar sym.java y verificar el entorno).
+ * Aqui se declaran los terminales (tokens) que usa el Lexer.
+ */
+package compilador;
+
+import java_cup.runtime.*;
+
+terminal ID;
+
+non terminal inicio;
+
+inicio ::= ID ;
