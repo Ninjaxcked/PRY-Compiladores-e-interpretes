@@ -75,15 +75,15 @@ public class Lexer implements java_cup.runtime.Scanner {
 
   private static final String ZZ_CMAP_BLOCKS_PACKED_0 =
     "\11\0\1\1\1\2\2\0\1\2\22\0\1\1\1\3"+
-    "\10\0\1\4\1\5\1\0\1\6\1\7\1\10\1\11"+
-    "\11\12\2\0\1\13\1\14\1\15\1\16\1\0\32\17"+
-    "\4\0\1\17\1\0\1\20\1\21\1\22\1\23\1\24"+
-    "\1\25\1\26\1\27\1\30\2\17\1\31\1\32\1\33"+
-    "\1\34\1\35\1\17\1\36\1\37\1\40\1\41\1\42"+
-    "\1\43\3\17\1\0\1\44\44\0\1\45\31\0\1\46"+
-    "\3\0\1\47\u01c3\0\1\50\1\0\1\51\352\0\1\52"+
-    "\62\0\1\53\24\0\1\54\2\0\1\55\221\0\1\56"+
-    "\6\0\1\57\u01aa\0\1\60";
+    "\10\0\1\4\1\5\1\6\1\7\1\10\1\11\1\12"+
+    "\11\13\1\14\1\0\1\15\1\16\1\17\1\20\1\0"+
+    "\32\21\4\0\1\21\1\0\1\22\1\23\1\24\1\25"+
+    "\1\26\1\27\1\30\1\31\1\32\2\21\1\33\1\34"+
+    "\1\35\1\36\1\37\1\21\1\40\1\41\1\42\1\43"+
+    "\1\44\1\45\3\21\1\0\1\46\44\0\1\47\31\0"+
+    "\1\50\3\0\1\51\u01c3\0\1\52\1\0\1\53\352\0"+
+    "\1\54\62\0\1\55\24\0\1\56\2\0\1\57\221\0"+
+    "\1\60\6\0\1\61\u01aa\0\1\62";
 
   private static int [] zzUnpackcmap_blocks() {
     int [] result = new int[1536];
@@ -111,17 +111,17 @@ public class Lexer implements java_cup.runtime.Scanner {
 
   private static final String ZZ_ACTION_PACKED_0 =
     "\1\0\1\1\1\2\1\1\1\3\1\4\1\5\1\6"+
-    "\2\7\1\10\1\1\1\11\1\12\16\13\1\14\1\1"+
-    "\1\15\1\16\1\17\1\20\1\21\1\22\1\23\1\24"+
-    "\1\25\1\26\1\27\1\30\1\31\1\32\1\33\2\0"+
-    "\1\34\1\35\1\36\10\13\1\37\11\13\1\0\1\40"+
-    "\1\41\6\13\1\42\2\13\1\43\1\44\1\13\1\45"+
-    "\1\13\1\46\4\13\1\47\1\50\1\13\1\51\1\52"+
-    "\1\53\1\13\1\54\1\13\1\55\1\13\1\56\2\13"+
-    "\1\57\1\13\1\60";
+    "\1\7\2\10\1\11\1\12\1\1\1\13\1\14\16\15"+
+    "\1\16\1\1\1\17\1\20\1\21\1\22\1\23\1\24"+
+    "\1\25\1\26\1\27\1\30\1\31\1\32\1\33\1\34"+
+    "\1\35\2\0\1\36\1\37\1\40\10\15\1\41\11\15"+
+    "\1\0\1\42\1\43\6\15\1\44\2\15\1\45\1\46"+
+    "\1\15\1\47\1\15\1\50\4\15\1\51\1\52\1\15"+
+    "\1\53\1\54\1\55\1\15\1\56\1\15\1\57\1\15"+
+    "\1\60\2\15\1\61\1\15\1\62";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[107];
+    int [] result = new int[109];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -146,23 +146,23 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\61\0\142\0\223\0\61\0\304\0\365\0\u0126"+
-    "\0\u0157\0\u0188\0\u01b9\0\u01ea\0\u021b\0\61\0\u024c\0\u027d"+
-    "\0\u02ae\0\u02df\0\u0310\0\u0341\0\u0372\0\u03a3\0\u03d4\0\u0405"+
-    "\0\u0436\0\u0467\0\u0498\0\u04c9\0\u04fa\0\u052b\0\61\0\61"+
-    "\0\61\0\61\0\61\0\61\0\61\0\61\0\61\0\61"+
-    "\0\61\0\61\0\61\0\61\0\61\0\u055c\0\u058d\0\61"+
-    "\0\61\0\61\0\u05be\0\u05ef\0\u0620\0\u0651\0\u0682\0\u06b3"+
-    "\0\u06e4\0\u0715\0\u024c\0\u0746\0\u0777\0\u07a8\0\u07d9\0\u080a"+
-    "\0\u083b\0\u086c\0\u089d\0\u08ce\0\u052b\0\61\0\u058d\0\u08ff"+
-    "\0\u0930\0\u0961\0\u0992\0\u09c3\0\u09f4\0\u024c\0\u0a25\0\u0a56"+
-    "\0\u024c\0\u024c\0\u0a87\0\u024c\0\u0ab8\0\u024c\0\u0ae9\0\u0b1a"+
-    "\0\u0b4b\0\u0b7c\0\u024c\0\u024c\0\u0bad\0\u024c\0\u024c\0\u024c"+
-    "\0\u0bde\0\u024c\0\u0c0f\0\u024c\0\u0c40\0\u024c\0\u0c71\0\u0ca2"+
-    "\0\u024c\0\u0cd3\0\u024c";
+    "\0\0\0\63\0\146\0\231\0\63\0\314\0\63\0\377"+
+    "\0\u0132\0\u0165\0\u0198\0\63\0\u01cb\0\u01fe\0\u0231\0\63"+
+    "\0\u0264\0\u0297\0\u02ca\0\u02fd\0\u0330\0\u0363\0\u0396\0\u03c9"+
+    "\0\u03fc\0\u042f\0\u0462\0\u0495\0\u04c8\0\u04fb\0\u052e\0\u0561"+
+    "\0\63\0\63\0\63\0\63\0\63\0\63\0\63\0\63"+
+    "\0\63\0\63\0\63\0\63\0\63\0\63\0\63\0\u0594"+
+    "\0\u05c7\0\63\0\63\0\63\0\u05fa\0\u062d\0\u0660\0\u0693"+
+    "\0\u06c6\0\u06f9\0\u072c\0\u075f\0\u0264\0\u0792\0\u07c5\0\u07f8"+
+    "\0\u082b\0\u085e\0\u0891\0\u08c4\0\u08f7\0\u092a\0\u0561\0\63"+
+    "\0\u05c7\0\u095d\0\u0990\0\u09c3\0\u09f6\0\u0a29\0\u0a5c\0\u0264"+
+    "\0\u0a8f\0\u0ac2\0\u0264\0\u0264\0\u0af5\0\u0264\0\u0b28\0\u0264"+
+    "\0\u0b5b\0\u0b8e\0\u0bc1\0\u0bf4\0\u0264\0\u0264\0\u0c27\0\u0264"+
+    "\0\u0264\0\u0264\0\u0c5a\0\u0264\0\u0c8d\0\u0264\0\u0cc0\0\u0264"+
+    "\0\u0cf3\0\u0d26\0\u0264\0\u0d59\0\u0264";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[107];
+    int [] result = new int[109];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -185,60 +185,60 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_TRANS = zzUnpacktrans();
 
   private static final String ZZ_TRANS_PACKED_0 =
-    "\1\2\2\3\1\4\1\5\1\6\1\7\1\2\1\10"+
-    "\1\11\1\12\1\13\1\14\1\15\1\16\2\17\1\20"+
-    "\1\21\1\17\1\22\1\23\1\24\1\17\1\25\1\26"+
-    "\1\27\1\30\1\17\1\31\1\17\1\32\1\33\2\17"+
-    "\1\34\1\35\1\36\1\37\1\40\1\41\1\42\1\43"+
-    "\1\44\1\45\1\46\1\47\1\50\1\51\62\0\2\3"+
-    "\72\0\1\52\51\0\1\53\61\0\1\54\62\0\1\55"+
-    "\57\0\1\56\60\0\1\57\1\0\2\12\62\0\1\60"+
-    "\60\0\1\61\60\0\1\62\55\0\2\17\4\0\25\17"+
-    "\26\0\2\17\4\0\15\17\1\63\7\17\26\0\2\17"+
-    "\4\0\10\17\1\64\14\17\26\0\2\17\4\0\12\17"+
-    "\1\65\12\17\26\0\2\17\4\0\1\17\1\66\10\17"+
-    "\1\67\12\17\26\0\2\17\4\0\5\17\1\70\3\17"+
-    "\1\71\1\72\12\17\26\0\2\17\4\0\6\17\1\73"+
-    "\5\17\1\74\10\17\26\0\2\17\4\0\15\17\1\75"+
-    "\7\17\26\0\2\17\4\0\15\17\1\76\7\17\26\0"+
-    "\2\17\4\0\1\17\1\77\23\17\26\0\2\17\4\0"+
-    "\15\17\1\100\7\17\26\0\2\17\4\0\10\17\1\101"+
-    "\10\17\1\102\3\17\26\0\2\17\4\0\17\17\1\103"+
-    "\5\17\26\0\2\17\4\0\10\17\1\104\14\17\15\0"+
-    "\2\35\1\0\56\35\3\105\1\106\55\105\11\0\2\107"+
-    "\57\0\1\57\1\107\57\0\2\17\4\0\15\17\1\110"+
-    "\7\17\26\0\2\17\4\0\1\17\1\111\23\17\26\0"+
-    "\2\17\4\0\11\17\1\112\6\17\1\113\4\17\26\0"+
-    "\2\17\4\0\12\17\1\114\12\17\26\0\2\17\4\0"+
-    "\15\17\1\115\7\17\26\0\2\17\4\0\21\17\1\116"+
-    "\3\17\26\0\2\17\4\0\6\17\1\117\16\17\26\0"+
-    "\2\17\4\0\15\17\1\120\7\17\26\0\2\17\4\0"+
-    "\21\17\1\121\3\17\26\0\2\17\4\0\3\17\1\122"+
-    "\11\17\1\123\7\17\26\0\2\17\4\0\4\17\1\124"+
-    "\20\17\26\0\2\17\4\0\23\17\1\125\1\17\26\0"+
-    "\2\17\4\0\21\17\1\126\3\17\26\0\2\17\4\0"+
-    "\15\17\1\127\7\17\26\0\2\17\4\0\17\17\1\130"+
-    "\5\17\26\0\2\17\4\0\22\17\1\131\2\17\26\0"+
-    "\2\17\4\0\11\17\1\132\13\17\26\0\2\17\4\0"+
-    "\12\17\1\121\12\17\26\0\2\17\4\0\17\17\1\121"+
-    "\5\17\26\0\2\17\4\0\6\17\1\133\16\17\26\0"+
-    "\2\17\4\0\5\17\1\134\17\17\26\0\2\17\4\0"+
-    "\20\17\1\135\4\17\26\0\2\17\4\0\1\17\1\74"+
-    "\23\17\26\0\2\17\4\0\21\17\1\136\3\17\26\0"+
-    "\2\17\4\0\2\17\1\137\22\17\26\0\2\17\4\0"+
-    "\16\17\1\140\6\17\26\0\2\17\4\0\11\17\1\141"+
-    "\13\17\26\0\2\17\4\0\24\17\1\142\26\0\2\17"+
-    "\4\0\11\17\1\143\13\17\26\0\2\17\4\0\5\17"+
-    "\1\144\17\17\26\0\2\17\4\0\12\17\1\145\12\17"+
-    "\26\0\2\17\4\0\5\17\1\146\17\17\26\0\2\17"+
-    "\4\0\4\17\1\147\20\17\26\0\2\17\4\0\14\17"+
-    "\1\150\10\17\26\0\2\17\4\0\5\17\1\151\17\17"+
-    "\26\0\2\17\4\0\1\17\1\152\23\17\26\0\2\17"+
-    "\4\0\7\17\1\121\15\17\26\0\2\17\4\0\4\17"+
-    "\1\153\20\17\15\0";
+    "\1\2\2\3\1\4\1\5\1\6\1\7\1\10\1\2"+
+    "\1\11\1\12\1\13\1\14\1\15\1\16\1\17\1\20"+
+    "\2\21\1\22\1\23\1\21\1\24\1\25\1\26\1\21"+
+    "\1\27\1\30\1\31\1\32\1\21\1\33\1\21\1\34"+
+    "\1\35\2\21\1\36\1\37\1\40\1\41\1\42\1\43"+
+    "\1\44\1\45\1\46\1\47\1\50\1\51\1\52\1\53"+
+    "\64\0\2\3\76\0\1\54\51\0\1\55\64\0\1\56"+
+    "\64\0\1\57\61\0\1\60\62\0\1\61\1\0\2\13"+
+    "\65\0\1\62\62\0\1\63\62\0\1\64\56\0\2\21"+
+    "\5\0\25\21\27\0\2\21\5\0\15\21\1\65\7\21"+
+    "\27\0\2\21\5\0\10\21\1\66\14\21\27\0\2\21"+
+    "\5\0\12\21\1\67\12\21\27\0\2\21\5\0\1\21"+
+    "\1\70\10\21\1\71\12\21\27\0\2\21\5\0\5\21"+
+    "\1\72\3\21\1\73\1\74\12\21\27\0\2\21\5\0"+
+    "\6\21\1\75\5\21\1\76\10\21\27\0\2\21\5\0"+
+    "\15\21\1\77\7\21\27\0\2\21\5\0\15\21\1\100"+
+    "\7\21\27\0\2\21\5\0\1\21\1\101\23\21\27\0"+
+    "\2\21\5\0\15\21\1\102\7\21\27\0\2\21\5\0"+
+    "\10\21\1\103\10\21\1\104\3\21\27\0\2\21\5\0"+
+    "\17\21\1\105\5\21\27\0\2\21\5\0\10\21\1\106"+
+    "\14\21\15\0\2\37\1\0\60\37\3\107\1\110\57\107"+
+    "\12\0\2\111\61\0\1\61\1\111\61\0\2\21\5\0"+
+    "\15\21\1\112\7\21\27\0\2\21\5\0\1\21\1\113"+
+    "\23\21\27\0\2\21\5\0\11\21\1\114\6\21\1\115"+
+    "\4\21\27\0\2\21\5\0\12\21\1\116\12\21\27\0"+
+    "\2\21\5\0\15\21\1\117\7\21\27\0\2\21\5\0"+
+    "\21\21\1\120\3\21\27\0\2\21\5\0\6\21\1\121"+
+    "\16\21\27\0\2\21\5\0\15\21\1\122\7\21\27\0"+
+    "\2\21\5\0\21\21\1\123\3\21\27\0\2\21\5\0"+
+    "\3\21\1\124\11\21\1\125\7\21\27\0\2\21\5\0"+
+    "\4\21\1\126\20\21\27\0\2\21\5\0\23\21\1\127"+
+    "\1\21\27\0\2\21\5\0\21\21\1\130\3\21\27\0"+
+    "\2\21\5\0\15\21\1\131\7\21\27\0\2\21\5\0"+
+    "\17\21\1\132\5\21\27\0\2\21\5\0\22\21\1\133"+
+    "\2\21\27\0\2\21\5\0\11\21\1\134\13\21\27\0"+
+    "\2\21\5\0\12\21\1\123\12\21\27\0\2\21\5\0"+
+    "\17\21\1\123\5\21\27\0\2\21\5\0\6\21\1\135"+
+    "\16\21\27\0\2\21\5\0\5\21\1\136\17\21\27\0"+
+    "\2\21\5\0\20\21\1\137\4\21\27\0\2\21\5\0"+
+    "\1\21\1\76\23\21\27\0\2\21\5\0\21\21\1\140"+
+    "\3\21\27\0\2\21\5\0\2\21\1\141\22\21\27\0"+
+    "\2\21\5\0\16\21\1\142\6\21\27\0\2\21\5\0"+
+    "\11\21\1\143\13\21\27\0\2\21\5\0\24\21\1\144"+
+    "\27\0\2\21\5\0\11\21\1\145\13\21\27\0\2\21"+
+    "\5\0\5\21\1\146\17\21\27\0\2\21\5\0\12\21"+
+    "\1\147\12\21\27\0\2\21\5\0\5\21\1\150\17\21"+
+    "\27\0\2\21\5\0\4\21\1\151\20\21\27\0\2\21"+
+    "\5\0\14\21\1\152\10\21\27\0\2\21\5\0\5\21"+
+    "\1\153\17\21\27\0\2\21\5\0\1\21\1\154\23\21"+
+    "\27\0\2\21\5\0\7\21\1\123\15\21\27\0\2\21"+
+    "\5\0\4\21\1\155\20\21\15\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[3332];
+    int [] result = new int[3468];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -281,11 +281,12 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\1\11\2\1\1\11\10\1\1\11\20\1\17\11"+
-    "\2\0\3\11\22\1\1\0\1\11\45\1";
+    "\1\0\1\11\2\1\1\11\1\1\1\11\4\1\1\11"+
+    "\3\1\1\11\20\1\17\11\2\0\3\11\22\1\1\0"+
+    "\1\11\45\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[107];
+    int [] result = new int[109];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -794,242 +795,252 @@ public class Lexer implements java_cup.runtime.Scanner {
             { System.err.println("Error lexico: '" + yytext() + "' en linea " + (yyline + 1) + ", columna " + (yycolumn + 1));
             }
           // fall through
-          case 49: break;
+          case 51: break;
           case 2:
             { /* ignorar espacios */
             }
           // fall through
-          case 50: break;
+          case 52: break;
           case 3:
             { return symbol(sym.MULTIPLICACION);
             }
           // fall through
-          case 51: break;
+          case 53: break;
           case 4:
             { return symbol(sym.SUMA);
             }
           // fall through
-          case 52: break;
-          case 5:
-            { return symbol(sym.RESTA);
-            }
-          // fall through
-          case 53: break;
-          case 6:
-            { return symbol(sym.DIVISION_DECIMAL);
-            }
-          // fall through
           case 54: break;
-          case 7:
-            { return symbol(sym.L_ENTERO);
+          case 5:
+            { return symbol(sym.COMA);
             }
           // fall through
           case 55: break;
-          case 8:
-            { return symbol(sym.MENOR);
+          case 6:
+            { return symbol(sym.RESTA);
             }
           // fall through
           case 56: break;
-          case 9:
-            { return symbol(sym.MAYOR);
+          case 7:
+            { return symbol(sym.DIVISION_DECIMAL);
             }
           // fall through
           case 57: break;
-          case 10:
-            { return symbol(sym.CERRAR_INTERROGACION);
+          case 8:
+            { return symbol(sym.L_ENTERO);
             }
           // fall through
           case 58: break;
-          case 11:
-            { return symbol(sym.ID);
+          case 9:
+            { return symbol(sym.DOS_PUNTOS);
             }
           // fall through
           case 59: break;
-          case 12:
-            { /* comentario de una linea */
+          case 10:
+            { return symbol(sym.MENOR);
             }
           // fall through
           case 60: break;
-          case 13:
-            { return symbol(sym.FIN_LINEA);
+          case 11:
+            { return symbol(sym.MAYOR);
             }
           // fall through
           case 61: break;
-          case 14:
-            { return symbol(sym.ABRIR_INTERROGACION);
+          case 12:
+            { return symbol(sym.CERRAR_INTERROGACION);
             }
           // fall through
           case 62: break;
-          case 15:
-            { return symbol(sym.ABRIR_INDICE);
+          case 13:
+            { return symbol(sym.ID);
             }
           // fall through
           case 63: break;
-          case 16:
-            { return symbol(sym.CERRAR_INDICE);
+          case 14:
+            { /* comentario de una linea */
             }
           // fall through
           case 64: break;
-          case 17:
-            { return symbol(sym.ASIGNACION);
+          case 15:
+            { return symbol(sym.FIN_LINEA);
             }
           // fall through
           case 65: break;
-          case 18:
-            { return symbol(sym.NEGACION);
+          case 16:
+            { return symbol(sym.ABRIR_INTERROGACION);
             }
           // fall through
           case 66: break;
-          case 19:
-            { return symbol(sym.DISYUNCION);
+          case 17:
+            { return symbol(sym.ABRIR_INDICE);
             }
           // fall through
           case 67: break;
-          case 20:
-            { return symbol(sym.CONJUNCION);
+          case 18:
+            { return symbol(sym.CERRAR_INDICE);
             }
           // fall through
           case 68: break;
-          case 21:
-            { return symbol(sym.CERRAR_PARENTESIS);
+          case 19:
+            { return symbol(sym.ASIGNACION);
             }
           // fall through
           case 69: break;
-          case 22:
-            { return symbol(sym.ABRIR_PARENTESIS);
+          case 20:
+            { return symbol(sym.NEGACION);
             }
           // fall through
           case 70: break;
-          case 23:
-            { /* ignorar BOM (marca UTF-8 de algunos editores) */
+          case 21:
+            { return symbol(sym.DISYUNCION);
             }
           // fall through
           case 71: break;
-          case 24:
-            { return symbol(sym.DIFERENTE);
+          case 22:
+            { return symbol(sym.CONJUNCION);
             }
           // fall through
           case 72: break;
-          case 25:
-            { return symbol(sym.SUMA_OPERANDO);
+          case 23:
+            { return symbol(sym.CERRAR_PARENTESIS);
             }
           // fall through
           case 73: break;
-          case 26:
-            { return symbol(sym.RESTA_OPERANDO);
+          case 24:
+            { return symbol(sym.ABRIR_PARENTESIS);
             }
           // fall through
           case 74: break;
-          case 27:
-            { return symbol(sym.DIVISION_ENTERA);
+          case 25:
+            { /* ignorar BOM (marca UTF-8 de algunos editores) */
             }
           // fall through
           case 75: break;
-          case 28:
-            { return symbol(sym.MENOR_IGUAL);
+          case 26:
+            { return symbol(sym.DIFERENTE);
             }
           // fall through
           case 76: break;
-          case 29:
-            { return symbol(sym.IGUAL);
+          case 27:
+            { return symbol(sym.SUMA_OPERANDO);
             }
           // fall through
           case 77: break;
-          case 30:
-            { return symbol(sym.MAYOR_IGUAL);
+          case 28:
+            { return symbol(sym.RESTA_OPERANDO);
             }
           // fall through
           case 78: break;
-          case 31:
-            { return symbol(sym.IF);
+          case 29:
+            { return symbol(sym.DIVISION_ENTERA);
             }
           // fall through
           case 79: break;
-          case 32:
-            { /* comentario de bloque */
+          case 30:
+            { return symbol(sym.MENOR_IGUAL);
             }
           // fall through
           case 80: break;
-          case 33:
-            { return symbol(sym.L_FLOTANTE);
+          case 31:
+            { return symbol(sym.IGUAL);
             }
           // fall through
           case 81: break;
-          case 34:
-            { return symbol(sym.GET);
+          case 32:
+            { return symbol(sym.MAYOR_IGUAL);
             }
           // fall through
           case 82: break;
-          case 35:
-            { return symbol(sym.TIPO);
+          case 33:
+            { return symbol(sym.IF);
             }
           // fall through
           case 83: break;
-          case 36:
-            { return symbol(sym.VARIABLE_LOCAL);
+          case 34:
+            { /* comentario de bloque */
             }
           // fall through
           case 84: break;
-          case 37:
-            { return symbol(sym.MODULO);
+          case 35:
+            { return symbol(sym.L_FLOTANTE);
             }
           // fall through
           case 85: break;
-          case 38:
-            { return symbol(sym.POTENCIA);
+          case 36:
+            { return symbol(sym.GET);
             }
           // fall through
           case 86: break;
-          case 39:
-            { return symbol(sym.ELIF);
+          case 37:
+            { return symbol(sym.TIPO);
             }
           // fall through
           case 87: break;
-          case 40:
-            { return symbol(sym.ELSE);
+          case 38:
+            { return symbol(sym.VARIABLE_LOCAL);
             }
           // fall through
           case 88: break;
-          case 41:
-            { return symbol(sym.CREACION);
+          case 39:
+            { return symbol(sym.MODULO);
             }
           // fall through
           case 89: break;
-          case 42:
-            { return symbol(sym.VARIABLE_GLOBAL);
+          case 40:
+            { return symbol(sym.POTENCIA);
             }
           // fall through
           case 90: break;
-          case 43:
-            { return symbol(sym.LOOP);
+          case 41:
+            { return symbol(sym.ELIF);
             }
           // fall through
           case 91: break;
-          case 44:
-            { return symbol(sym.SHOW);
+          case 42:
+            { return symbol(sym.ELSE);
             }
           // fall through
           case 92: break;
-          case 45:
-            { return symbol(sym.TRUE);
+          case 43:
+            { return symbol(sym.CREACION);
             }
           // fall through
           case 93: break;
-          case 46:
-            { return symbol(sym.FALSE);
+          case 44:
+            { return symbol(sym.VARIABLE_GLOBAL);
             }
           // fall through
           case 94: break;
-          case 47:
-            { return symbol(sym.WHILE);
+          case 45:
+            { return symbol(sym.LOOP);
             }
           // fall through
           case 95: break;
-          case 48:
-            { return symbol(sym.MAIN);
+          case 46:
+            { return symbol(sym.SHOW);
             }
           // fall through
           case 96: break;
+          case 47:
+            { return symbol(sym.TRUE);
+            }
+          // fall through
+          case 97: break;
+          case 48:
+            { return symbol(sym.FALSE);
+            }
+          // fall through
+          case 98: break;
+          case 49:
+            { return symbol(sym.WHILE);
+            }
+          // fall through
+          case 99: break;
+          case 50:
+            { return symbol(sym.MAIN);
+            }
+          // fall through
+          case 100: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

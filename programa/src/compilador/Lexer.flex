@@ -97,6 +97,8 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 "ʅ"                       { return symbol(sym.CERRAR_INDICE); }
 "є"                       { return symbol(sym.ABRIR_PARENTESIS); }
 "э"                       { return symbol(sym.CERRAR_PARENTESIS); }
+","                       { return symbol(sym.COMA); }
+":"                       { return symbol(sym.DOS_PUNTOS); }
 
 /* ---------- Literales ---------- */
 {FLOTANTE}                { return symbol(sym.L_FLOTANTE); }
