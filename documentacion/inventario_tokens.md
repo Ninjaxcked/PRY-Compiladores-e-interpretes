@@ -5,7 +5,7 @@ Proyecto 1 – Análisis Léxico · Compiladores e Intérpretes · Verano 2026
 Este inventario lista los terminales que el Anexo I define o exige. La columna **Ref.** indica el inciso del Anexo I de donde sale cada uno. La columna **Estado** usa:
 
 - **Definido**: el Anexo I da el lexema exacto.
-- **Pendiente**: el Anexo I exige el token pero no da su lexema o su sintaxis; hay que confirmarlo con el profesor antes de escribir la regla.
+- **Estándar**: el Anexo I exige el token pero no da su lexema. El profesor indicó: *"Usar los símbolos y palabras reservadas standard cuando no se indica"*, así que se usa el lexema estándar.
 
 Los nombres de token que ya existen en `Parser.cup`/`sym.java` se mantienen. Los relacionales usan los nombres que aparecen en el inciso u del Anexo I.
 
@@ -32,12 +32,13 @@ Los nombres de token que ya existen en `Parser.cup`/`sym.java` se mantienen. Los
 | BREAK | `break` | Ruptura de estructura de control | o | Definido |
 | MODULO | `mod` | Módulo (enteros) | g, h | Definido |
 | POTENCIA | `pot` | Potencia (enteros, exponente positivo) | g, h | Definido |
-| *(pendiente)* | ¿? | Tipo entero | c | Pendiente |
-| *(pendiente)* | ¿? | Tipo flotante | c | Pendiente |
-| *(pendiente)* | ¿? | Tipo booleano | c | Pendiente |
-| *(pendiente)* | ¿? | Tipo caracter | c | Pendiente |
-| *(pendiente)* | ¿? | Tipo cadena (string) | c | Pendiente |
-| *(pendiente)* | ¿? | Casos del `switch` (¿`case`? ¿`default`?) | o | Pendiente |
+| CASE | `case` | Caso del `switch` | o | Estándar |
+| DEFAULT | `default` | Caso por defecto del `switch` | o | Estándar |
+| INT | `int` | Tipo entero | c | Estándar |
+| FLOAT | `float` | Tipo flotante | c | Estándar |
+| BOOL | `bool` | Tipo booleano | c | Estándar |
+| CHAR | `char` | Tipo caracter | c | Estándar |
+| STRING | `string` | Tipo cadena | c | Estándar |
 
 ## 2. Operadores
 
@@ -67,12 +68,14 @@ Operandos siempre entre `ʃ ʅ`: `ʃ a ʅ op ʃ b ʅ`.
 
 | Token | Lexema | Descripción | Ref. | Estado |
 |---|---|---|---|---|
-| MENOR | ¿? | Menor que | j | Pendiente |
-| MENOR_IGUAL | ¿? | Menor o igual | j | Pendiente |
-| MAYOR | ¿? | Mayor que | j | Pendiente |
-| MAYOR_IGUAL | ¿? | Mayor o igual | j | Pendiente |
-| IGUAL | ¿? | Igual (también booleano y char) | j | Pendiente |
-| DIFERENTE | ¿? | Diferente (también booleano y char) | j | Pendiente |
+| MENOR | `<` | Menor que | j | Estándar |
+| MENOR_IGUAL | `<=` | Menor o igual | j | Estándar |
+| MAYOR | `>` | Mayor que | j | Estándar |
+| MAYOR_IGUAL | `>=` | Mayor o igual | j | Estándar |
+| IGUAL | `==` | Igual (también booleano y char) | j | Estándar |
+| DIFERENTE | `!=` | Diferente (también booleano y char) | j | Estándar |
+
+`!=` no choca con el fin de comentario `!`, porque ese solo se reconoce dentro del estado de comentario de bloque. Consecuencia: dentro de un comentario `¡ … !`, el primer `!` lo cierra (por ejemplo, un `!=` escrito dentro del comentario).
 
 ### Lógicos
 
@@ -96,24 +99,27 @@ Operandos siempre entre `є э`: `є a э op є b э`.
 | CERRAR_PARENTESIS | `э` | "Paréntesis" de cierre | g, k, q | Definido |
 | FIN_LINEA | `»` | Fin de expresión / sentencia (comilla latina) | l | Definido |
 | COMA | `,` | Separador de parámetros | q | Definido |
+| DOS_PUNTOS | `:` | Separa cada `case`/`default` de su bloque | o | Estándar |
 
 ## 4. Literales
 
 | Token | Ejemplo | Descripción | Ref. | Estado |
 |---|---|---|---|---|
-| L_ENTERO | ¿? | Literal entero | c, h | Pendiente |
-| L_FLOTANTE | ¿? | Literal flotante | c, h | Pendiente |
-| L_BOOLEANO | ¿? | Literal booleano (¿`true`/`false`?) | c | Pendiente |
-| L_CHAR | ¿? | Literal caracter | c | Pendiente |
-| L_STRING | ¿? | Literal cadena | c, p | Pendiente |
+| L_ENTERO | `0`, `42` | Literal entero: `0\|[1-9][0-9]*` (sin ceros a la izquierda) | c, h | Estándar |
+| L_FLOTANTE | `0.0`, `3.14` | Literal flotante: dígitos a ambos lados del punto, sin ceros finales (salvo `0.0`) | c, h | Estándar |
+| L_BOOLEANO | `true`, `false` | Literal booleano | c | Estándar |
+| L_CHAR | `'a'`, `'\n'` | Un caracter entre comillas simples | c | Estándar |
+| L_STRING | `"hola"` | Cadena entre comillas dobles, en una sola línea | c, p | Estándar |
 
-El negativo unario (`-`) solo se aplica a literales enteros y flotantes (inciso i). Falta decidir si el `-` forma parte del literal o se reconoce como RESTA y lo resuelve el parser.
+Escapes permitidos en char y string: `\n`, `\t`, `\r`, `\0`, `\\`, `\'`, `\"`.
+
+El negativo unario (`-`) solo se aplica a literales enteros y flotantes (inciso i). Se reconoce como RESTA y lo resuelve el parser, como en los lenguajes estándar.
 
 ## 5. Identificador
 
 | Token | Ejemplo | Descripción | Ref. | Estado |
 |---|---|---|---|---|
-| ID | ¿? | Nombres de variables, arreglos y funciones | f, q | Pendiente (el Anexo I no define su forma) |
+| ID | `x`, `suma_1` | Letra o `_`, seguido de letras, dígitos o `_`: `[a-zA-Z_][a-zA-Z0-9_]*` | f, q | Estándar |
 
 ## 6. Comentarios (no generan token)
 
@@ -122,20 +128,19 @@ El negativo unario (`-`) solo se aplica a literales enteros y flotantes (inciso 
 | `\|` hasta el fin de línea | Comentario de una línea | s | Definido |
 | `¡` … `!` | Comentario de varias líneas | s | Definido |
 
-## 7. Diferencias con el `Lexer.flex` actual
+## 7. Errores léxicos
 
-| Situación | Tokens | Acción |
-|---|---|---|
-| Faltan en el lexer | `coal`, `exit`, `when`, `end`, `switch`, `return`, `break`, `,`, relacionales, literales | Agregar (los relacionales y literales después de la respuesta del profesor) |
-| En el lexer pero **no** en el Anexo I | `while` | Quitar: las estructuras de control son if-elif-else, loop y switch (inciso o). Riesgo de −10 pts |
-| En el lexer, no confirmados | `int`, `bool`, `char`, `float`, `string`, `true`, `false` | Confirmar con el profesor; si no los aprueba, quitarlos |
+Todos se reportan con línea y columna. Salvo el comentario sin cerrar, se recuperan en **modo pánico**: se descarta el resto de la línea y el análisis sigue en la siguiente.
 
-## 8. Dudas para el profesor
+| Error | Ejemplo |
+|---|---|
+| Caracter no reconocido | `@`, `#`, `=` solo |
+| Literal char mal formado o sin cerrar | `'ab'`, `''`, `'b` |
+| Literal string sin cerrar o con escape inválido | `"hola`, `"a\q"` |
+| Comentario de bloque sin cerrar (se reporta donde empieza) | `¡ ...` hasta el fin del archivo |
 
-1. Palabras reservadas de los tipos entero, flotante, booleano, char y string (solo se nombra `coal`).
-2. Palabras del `switch` (¿`case`? ¿`default`?) y su separador.
-3. Literales booleanos y sintaxis de los literales char y string.
-4. Formato de los literales enteros y flotantes, y si el `-` forma parte del literal.
-5. Lexemas de los operadores relacionales. `!` cierra el comentario multilínea, así que un `!=` chocaría.
-6. Forma del identificador.
-7. Si la declaración de un arreglo bidimensional lleva sus dimensiones entre `ʃ ʅ`.
+## 8. Respuesta del profesor
+
+Ante las dudas sobre lo que el Anexo I no define (tipos, `switch`, literales, relacionales, identificador), el profesor indicó: *"Usar los símbolos y palabras reservadas standard cuando no se indica"*. Los tokens marcados como **Estándar** salen de esa indicación.
+
+La forma de declarar arreglos bidimensionales (si las dimensiones van entre `ʃ ʅ`) no afecta al análisis léxico: se resuelve en la gramática de la siguiente fase.
