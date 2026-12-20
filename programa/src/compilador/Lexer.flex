@@ -28,10 +28,14 @@ import java_cup.runtime.Symbol;
     }
 %}
 
+ENTERO = 0|[1-9][0-9]*
+FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
+
 %%
 
 /* ---------- Espacios ---------- */
 [ \t\r\n]+                { /* ignorar espacios */ }
+\uFEFF                    { /* ignorar BOM (marca UTF-8 de algunos editores) */ }
 
 /* ---------- Comentarios (se ignoran, no generan token) ---------- */
 "|" [^\r\n]*              { /* comentario de una linea */ }
@@ -82,6 +86,10 @@ import java_cup.runtime.Symbol;
 "ʅ"                       { return symbol(sym.CERRAR_INDICE); }
 "є"                       { return symbol(sym.ABRIR_PARENTESIS); }
 "э"                       { return symbol(sym.CERRAR_PARENTESIS); }
+
+/* ---------- Literales ---------- */
+{FLOTANTE}                { return symbol(sym.L_FLOTANTE); }
+{ENTERO}                  { return symbol(sym.L_ENTERO); }
 
 /* ---------- Identificadores ---------- */
 [a-zA-Z_][a-zA-Z0-9_]*    { return symbol(sym.ID); }

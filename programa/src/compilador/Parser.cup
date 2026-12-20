@@ -10,6 +10,9 @@ import java_cup.runtime.*;
 /* ---------- Terminales ---------- */
 terminal ID;
 
+/* Literales */
+terminal L_ENTERO, L_FLOTANTE;
+
 /* Palabras reservadas */
 terminal CREACION, MAIN, MODULO, POTENCIA, VARIABLE_GLOBAL, VARIABLE_LOCAL;
 terminal IF, ELSE, ELIF, WHILE, LOOP, SHOW, GET, TRUE, FALSE, TIPO;
