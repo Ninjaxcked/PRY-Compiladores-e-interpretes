@@ -83,17 +83,9 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 "if"                      { return symbol(sym.IF); }
 "else"                    { return symbol(sym.ELSE); }
 "elif"                    { return symbol(sym.ELIF); }
-"while"                   { return symbol(sym.WHILE); }
 "loop"                    { return symbol(sym.LOOP); }
 "show"                    { return symbol(sym.SHOW); }
 "get"                     { return symbol(sym.GET); }
-"true"                    { return symbol(sym.TRUE); }
-"false"                   { return symbol(sym.FALSE); }
-"int"                     { return symbol(sym.TIPO); }
-"bool"                    { return symbol(sym.TIPO); }
-"char"                    { return symbol(sym.TIPO); }
-"float"                   { return symbol(sym.TIPO); }
-"string"                  { return symbol(sym.TIPO); }
 
 /* ---------- Operadores aritmeticos ---------- */
 "++"                      { return symbol(sym.SUMA_OPERANDO); }

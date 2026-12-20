@@ -23,10 +23,6 @@ terminal SHOW, GET;
 /* Tipos */
 terminal INT, FLOAT, BOOL, CHAR, STRING;
 
-/* Obsoletos: el lexer todavia los usa. Se eliminan junto con las reglas de
- * while/true/false/tipos en el commit de palabras reservadas (P1). */
-terminal WHILE, TRUE, FALSE, TIPO;
-
 /* Relacionales */
 terminal MENOR, MENOR_IGUAL, MAYOR, MAYOR_IGUAL, IGUAL, DIFERENTE;
 
