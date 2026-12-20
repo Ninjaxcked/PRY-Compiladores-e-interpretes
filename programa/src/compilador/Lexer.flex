@@ -76,6 +76,7 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 /* ---------- Palabras reservadas ---------- */
 "gift"                    { return symbol(sym.CREACION); }
 "navidad"                 { return symbol(sym.MAIN); }
+"coal"                    { return symbol(sym.COAL); }
 "mod"                     { return symbol(sym.MODULO); }
 "pot"                     { return symbol(sym.POTENCIA); }
 "glob"                    { return symbol(sym.VARIABLE_GLOBAL); }
@@ -84,8 +85,23 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 "else"                    { return symbol(sym.ELSE); }
 "elif"                    { return symbol(sym.ELIF); }
 "loop"                    { return symbol(sym.LOOP); }
+"exit"                    { return symbol(sym.EXIT); }
+"when"                    { return symbol(sym.WHEN); }
+"end"                     { return symbol(sym.END); }
+"switch"                  { return symbol(sym.SWITCH); }
+"return"                  { return symbol(sym.RETURN); }
+"break"                   { return symbol(sym.BREAK); }
 "show"                    { return symbol(sym.SHOW); }
 "get"                     { return symbol(sym.GET); }
+"case"                    { return symbol(sym.CASE); }
+"default"                 { return symbol(sym.DEFAULT); }
+
+/* Tipos (palabras estandar, segun indicacion del profesor) */
+"int"                     { return symbol(sym.INT); }
+"float"                   { return symbol(sym.FLOAT); }
+"bool"                    { return symbol(sym.BOOL); }
+"char"                    { return symbol(sym.CHAR); }
+"string"                  { return symbol(sym.STRING); }
 
 /* ---------- Operadores aritmeticos ---------- */
 "++"                      { return symbol(sym.SUMA_OPERANDO); }
