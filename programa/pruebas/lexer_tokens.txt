@@ -1,0 +1,10 @@
+| comentario de una linea
+¡ comentario
+  de bloque !
+gift int navidad є э ¿
+  glob int x Ͱ y + z - w * v / u // t mod s pot r »
+  loc bool b Ͱ true λ false θ Σ b »
+  a ++ » c -- »
+  arr ʃ i ʅ »
+  if elif else while loop show get char float string ?
+@

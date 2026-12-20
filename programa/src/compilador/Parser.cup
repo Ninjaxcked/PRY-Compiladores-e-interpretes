@@ -1,13 +1,42 @@
 /*
- * Parser.cup  -  PLANTILLA MINIMA (solo para generar sym.java y verificar el entorno).
- * Aqui se declaran los terminales (tokens) que usa el Lexer.
+ * Parser.cup  -  Declaracion de terminales (tokens) que usa el Lexer.
+ * La gramatica todavia es provisional: solo acepta una secuencia de tokens
+ * para que CUP genere sym.java y el proyecto compile.
  */
 package compilador;
 
 import java_cup.runtime.*;
 
+/* ---------- Terminales ---------- */
 terminal ID;
 
-non terminal inicio;
+/* Palabras reservadas */
+terminal CREACION, MAIN, MODULO, POTENCIA, VARIABLE_GLOBAL, VARIABLE_LOCAL;
+terminal IF, ELSE, ELIF, WHILE, LOOP, SHOW, GET, TRUE, FALSE, TIPO;
 
-inicio ::= ID ;
+/* Operadores */
+terminal SUMA, RESTA, DIVISION_ENTERA, DIVISION_DECIMAL, MULTIPLICACION;
+terminal SUMA_OPERANDO, RESTA_OPERANDO;
+terminal ASIGNACION, CONJUNCION, DISYUNCION, NEGACION;
+
+/* Delimitadores */
+terminal FIN_LINEA, ABRIR_INTERROGACION, CERRAR_INTERROGACION;
+terminal ABRIR_INDICE, CERRAR_INDICE, ABRIR_PARENTESIS, CERRAR_PARENTESIS;
+
+/* ---------- No terminales ---------- */
+non terminal inicio, token;
+
+/* ---------- Gramatica provisional ---------- */
+inicio ::= inicio token
+         | token
+         ;
+
+token ::= ID
+        | CREACION | MAIN | MODULO | POTENCIA | VARIABLE_GLOBAL | VARIABLE_LOCAL
+        | IF | ELSE | ELIF | WHILE | LOOP | SHOW | GET | TRUE | FALSE | TIPO
+        | SUMA | RESTA | DIVISION_ENTERA | DIVISION_DECIMAL | MULTIPLICACION
+        | SUMA_OPERANDO | RESTA_OPERANDO
+        | ASIGNACION | CONJUNCION | DISYUNCION | NEGACION
+        | FIN_LINEA | ABRIR_INTERROGACION | CERRAR_INTERROGACION
+        | ABRIR_INDICE | CERRAR_INDICE | ABRIR_PARENTESIS | CERRAR_PARENTESIS
+        ;

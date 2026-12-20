@@ -8,13 +8,81 @@ package compilador;
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
+  public static final int SHOW = 14;
+  public static final int DIVISION_DECIMAL = 22;
+  public static final int TIPO = 18;
+  public static final int RESTA = 20;
+  public static final int DIVISION_ENTERA = 21;
+  public static final int GET = 15;
+  public static final int SUMA = 19;
+  public static final int LOOP = 13;
+  public static final int MAIN = 4;
+  public static final int IF = 9;
   public static final int ID = 2;
-  public static final int error = 1;
+  public static final int CERRAR_PARENTESIS = 36;
   public static final int EOF = 0;
+  public static final int CERRAR_INDICE = 34;
+  public static final int TRUE = 16;
+  public static final int error = 1;
+  public static final int VARIABLE_GLOBAL = 7;
+  public static final int MODULO = 5;
+  public static final int NEGACION = 29;
+  public static final int ASIGNACION = 26;
+  public static final int ABRIR_PARENTESIS = 35;
+  public static final int POTENCIA = 6;
+  public static final int FIN_LINEA = 30;
+  public static final int ABRIR_INTERROGACION = 31;
+  public static final int ELSE = 10;
+  public static final int CREACION = 3;
+  public static final int RESTA_OPERANDO = 25;
+  public static final int SUMA_OPERANDO = 24;
+  public static final int WHILE = 12;
+  public static final int ABRIR_INDICE = 33;
+  public static final int CONJUNCION = 27;
+  public static final int CERRAR_INTERROGACION = 32;
+  public static final int DISYUNCION = 28;
+  public static final int FALSE = 17;
+  public static final int ELIF = 11;
+  public static final int VARIABLE_LOCAL = 8;
+  public static final int MULTIPLICACION = 23;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
-  "ID"
+  "ID",
+  "CREACION",
+  "MAIN",
+  "MODULO",
+  "POTENCIA",
+  "VARIABLE_GLOBAL",
+  "VARIABLE_LOCAL",
+  "IF",
+  "ELSE",
+  "ELIF",
+  "WHILE",
+  "LOOP",
+  "SHOW",
+  "GET",
+  "TRUE",
+  "FALSE",
+  "TIPO",
+  "SUMA",
+  "RESTA",
+  "DIVISION_ENTERA",
+  "DIVISION_DECIMAL",
+  "MULTIPLICACION",
+  "SUMA_OPERANDO",
+  "RESTA_OPERANDO",
+  "ASIGNACION",
+  "CONJUNCION",
+  "DISYUNCION",
+  "NEGACION",
+  "FIN_LINEA",
+  "ABRIR_INTERROGACION",
+  "CERRAR_INTERROGACION",
+  "ABRIR_INDICE",
+  "CERRAR_INDICE",
+  "ABRIR_PARENTESIS",
+  "CERRAR_PARENTESIS"
   };
 }
 
