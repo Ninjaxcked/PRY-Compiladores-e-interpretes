@@ -56,7 +56,9 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 /* char y string estandar: 'a' y "texto", con escapes \n \t \r \0 \\ \' \" */
 ESCAPE = \\[ntr0\\\'\"]
 CARACTER = \'([^\'\\\r\n]|{ESCAPE})\'
+CARACTER_MALO = \'([^\'\\\r\n]|{ESCAPE})*\'?
 CADENA = \"([^\"\\\r\n]|{ESCAPE})*\"
+CADENA_ABIERTA = \"([^\"\\\r\n]|{ESCAPE})*
 
 %%
 
@@ -151,6 +153,15 @@ CADENA = \"([^\"\\\r\n]|{ESCAPE})*\"
 "true" | "false"          { return symbol(sym.L_BOOLEANO); }
 {CARACTER}                { return symbol(sym.L_CHAR); }
 {CADENA}                  { return symbol(sym.L_STRING); }
+
+/* Literales mal formados: se reportan y se descarta el resto de la linea.
+ * Un literal valido coincide con el mismo largo y su regla va antes, asi que gana. */
+{CARACTER_MALO}           { reportarError("literal char mal formado o sin cerrar " + yytext(),
+                                          yyline + 1, yycolumn + 1);
+                            yybegin(PANICO); }
+{CADENA_ABIERTA}          { reportarError("literal string sin cerrar o con escape invalido",
+                                          yyline + 1, yycolumn + 1);
+                            yybegin(PANICO); }
 
 /* ---------- Identificadores ---------- */
 [a-zA-Z_][a-zA-Z0-9_]*    { return symbol(sym.ID); }
