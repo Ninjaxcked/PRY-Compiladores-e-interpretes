@@ -130,14 +130,20 @@ El negativo unario (`-`) solo se aplica a literales enteros y flotantes (inciso 
 
 ## 7. Errores léxicos
 
-Todos se reportan con línea y columna. Salvo el comentario sin cerrar, se recuperan en **modo pánico**: se descarta el resto de la línea y el análisis sigue en la siguiente.
+Todos se reportan con línea y columna. En todos los casos el análisis sigue en la línea siguiente, salvo el comentario sin cerrar, que llega hasta el fin del archivo.
 
-| Error | Ejemplo |
-|---|---|
-| Caracter no reconocido | `@`, `#`, `=` solo |
-| Literal char mal formado o sin cerrar | `'ab'`, `''`, `'b` |
-| Literal string sin cerrar o con escape inválido | `"hola`, `"a\q"` |
-| Comentario de bloque sin cerrar (se reporta donde empieza) | `¡ ...` hasta el fin del archivo |
+| Error | Ejemplo | Posición reportada | Recuperación |
+|---|---|---|---|
+| Caracter no reconocido | `@`, `#`, `=` solo | El caracter | Modo pánico |
+| Literal char mal formado o sin cerrar | `'ab'`, `''`, `'b` | La comilla de apertura | Modo pánico |
+| Secuencia de escape inválida en string | `"a\q"` | La `\` | Modo pánico |
+| Literal string sin cerrar (llega al fin de línea) | `"hola` | La comilla de apertura | Sigue en la línea siguiente |
+| Literal string sin cerrar (llega al fin del archivo) | `"hola` en la última línea | La comilla de apertura | Termina el análisis |
+| Comentario de bloque sin cerrar | `¡ ...` hasta el fin del archivo | El `¡` | Termina el análisis |
+
+**Modo pánico:** se descarta el resto de la línea y el análisis sigue en la siguiente.
+
+Los escapes válidos dentro de char y string son `\n`, `\t`, `\r`, `\0`, `\\`, `\'` y `\"`.
 
 ## 8. Respuesta del profesor
 
