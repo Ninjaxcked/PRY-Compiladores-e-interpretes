@@ -72,6 +72,17 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 "/"                       { return symbol(sym.DIVISION_DECIMAL); }
 "*"                       { return symbol(sym.MULTIPLICACION); }
 
+/* ---------- Operadores relacionales (simbolos estandar) ----------
+ * "!=" no choca con el fin de comentario "!": ese solo se reconoce
+ * dentro del estado COMENTARIO_BLOQUE.
+ */
+"<="                      { return symbol(sym.MENOR_IGUAL); }
+">="                      { return symbol(sym.MAYOR_IGUAL); }
+"=="                      { return symbol(sym.IGUAL); }
+"!="                      { return symbol(sym.DIFERENTE); }
+"<"                       { return symbol(sym.MENOR); }
+">"                       { return symbol(sym.MAYOR); }
+
 /* ---------- Operadores logicos y asignacion ---------- */
 "Ͱ"                       { return symbol(sym.ASIGNACION); }
 "λ"                       { return symbol(sym.CONJUNCION); }
