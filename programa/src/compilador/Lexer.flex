@@ -11,6 +11,7 @@
  *
  * Estados lexicos:
  *   COMENTARIO_BLOQUE  dentro de un comentario ¡ ... !
+ *   CADENA             dentro de un literal string "..."
  *   PANICO             tras un error: descarta el resto de la linea
  */
 package compilador;
@@ -26,7 +27,7 @@ import java_cup.runtime.Symbol;
 %line
 %column
 
-%xstate COMENTARIO_BLOQUE, PANICO
+%xstate COMENTARIO_BLOQUE, CADENA, PANICO
 
 %{
     /* Errores lexicos encontrados, en orden de aparicion (Main los escribe a archivo). */
@@ -34,6 +35,10 @@ import java_cup.runtime.Symbol;
 
     /* Posicion donde empezo el comentario de bloque abierto (para reportarlo si no se cierra). */
     private int lineaComentario, columnaComentario;
+
+    /* Lexema del string que se esta leyendo y posicion de su comilla de apertura. */
+    private final StringBuilder cadena = new StringBuilder();
+    private int lineaCadena, columnaCadena;
 
     public java.util.List<String> getErrores() {
         return errores;
@@ -57,8 +62,6 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 ESCAPE = \\[ntr0\\\'\"]
 CARACTER = \'([^\'\\\r\n]|{ESCAPE})\'
 CARACTER_MALO = \'([^\'\\\r\n]|{ESCAPE})*\'?
-CADENA = \"([^\"\\\r\n]|{ESCAPE})*\"
-CADENA_ABIERTA = \"([^\"\\\r\n]|{ESCAPE})*
 
 %%
 
@@ -152,16 +155,37 @@ CADENA_ABIERTA = \"([^\"\\\r\n]|{ESCAPE})*
 {ENTERO}                  { return symbol(sym.L_ENTERO); }
 "true" | "false"          { return symbol(sym.L_BOOLEANO); }
 {CARACTER}                { return symbol(sym.L_CHAR); }
-{CADENA}                  { return symbol(sym.L_STRING); }
 
-/* Literales mal formados: se reportan y se descarta el resto de la linea.
- * Un literal valido coincide con el mismo largo y su regla va antes, asi que gana. */
+/* char mal formado: se reporta y se descarta el resto de la linea.
+ * Un char valido coincide con el mismo largo y su regla va antes, asi que gana. */
 {CARACTER_MALO}           { reportarError("literal char mal formado o sin cerrar " + yytext(),
                                           yyline + 1, yycolumn + 1);
                             yybegin(PANICO); }
-{CADENA_ABIERTA}          { reportarError("literal string sin cerrar o con escape invalido",
+
+/* string: la comilla de apertura entra al estado CADENA, que arma el lexema */
+\"                        { cadena.setLength(0);
+                            cadena.append(yytext());
+                            lineaCadena = yyline + 1; columnaCadena = yycolumn + 1;
+                            yybegin(CADENA); }
+
+<CADENA> {
+    \"                    { cadena.append(yytext());
+                            yybegin(YYINITIAL);
+                            return new Symbol(sym.L_STRING, lineaCadena, columnaCadena,
+                                              cadena.toString()); }
+    [^\n\r\"\\]+          { cadena.append(yytext()); }
+    {ESCAPE}              { cadena.append(yytext()); }
+    \\                    { reportarError("secuencia de escape invalida en string",
                                           yyline + 1, yycolumn + 1);
                             yybegin(PANICO); }
+    \r|\n|\r\n            { reportarError("literal string sin cerrar",
+                                          lineaCadena, columnaCadena);
+                            yybegin(YYINITIAL); }
+    <<EOF>>               { reportarError("literal string sin cerrar",
+                                          lineaCadena, columnaCadena);
+                            yybegin(YYINITIAL);
+                            return symbol(sym.EOF); }
+}
 
 /* ---------- Identificadores ---------- */
 [a-zA-Z_][a-zA-Z0-9_]*    { return symbol(sym.ID); }
