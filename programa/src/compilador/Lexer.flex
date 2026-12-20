@@ -11,6 +11,7 @@
  *
  * Estados lexicos:
  *   COMENTARIO_BLOQUE  dentro de un comentario ¡ ... !
+ *   PANICO             tras un error: descarta el resto de la linea
  */
 package compilador;
 
@@ -25,7 +26,7 @@ import java_cup.runtime.Symbol;
 %line
 %column
 
-%xstate COMENTARIO_BLOQUE
+%xstate COMENTARIO_BLOQUE, PANICO
 
 %{
     /* Errores lexicos encontrados, en orden de aparicion (Main los escribe a archivo). */
@@ -138,5 +139,15 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 /* ---------- Identificadores ---------- */
 [a-zA-Z_][a-zA-Z0-9_]*    { return symbol(sym.ID); }
 
-/* ---------- Error lexico (siempre la ultima regla) ---------- */
-[^]                       { System.err.println("Error lexico: '" + yytext() + "' en linea " + (yyline + 1) + ", columna " + (yycolumn + 1)); }
+/* ---------- Error lexico + recuperacion en modo panico (siempre al final) ----------
+ * Se reporta el caracter no reconocido, se descarta el resto de la linea
+ * y el analisis continua en la linea siguiente.
+ */
+[^]                       { reportarError("caracter no reconocido '" + yytext() + "'",
+                                          yyline + 1, yycolumn + 1);
+                            yybegin(PANICO); }
+
+<PANICO> {
+    [^\r\n]+              { /* descartar el resto de la linea */ }
+    \r\n|\r|\n            { yybegin(YYINITIAL); }
+}
