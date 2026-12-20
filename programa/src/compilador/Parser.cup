@@ -1,7 +1,9 @@
 /*
  * Parser.cup  -  Declaracion de terminales (tokens) que usa el Lexer.
- * La gramatica todavia es provisional: solo acepta una secuencia de tokens
- * para que CUP genere sym.java y el proyecto compile.
+ * En esta fase (analisis lexico) solo se declaran los terminales para que
+ * CUP genere sym.java. La gramatica se escribe en la siguiente fase; por
+ * ahora hay una unica produccion vacia porque CUP exige al menos una.
+ * CUP avisa "declared but never used" por cada terminal: es lo esperado.
  */
 package compilador;
 
@@ -11,11 +13,22 @@ import java_cup.runtime.*;
 terminal ID;
 
 /* Literales */
-terminal L_ENTERO, L_FLOTANTE;
+terminal L_ENTERO, L_FLOTANTE, L_BOOLEANO, L_CHAR, L_STRING;
 
 /* Palabras reservadas */
-terminal CREACION, MAIN, MODULO, POTENCIA, VARIABLE_GLOBAL, VARIABLE_LOCAL;
-terminal IF, ELSE, ELIF, WHILE, LOOP, SHOW, GET, TRUE, FALSE, TIPO;
+terminal CREACION, MAIN, COAL, MODULO, POTENCIA, VARIABLE_GLOBAL, VARIABLE_LOCAL;
+terminal IF, ELSE, ELIF, LOOP, EXIT, WHEN, END, SWITCH, CASE, DEFAULT, RETURN, BREAK;
+terminal SHOW, GET;
+
+/* Tipos */
+terminal INT, FLOAT, BOOL, CHAR, STRING;
+
+/* Obsoletos: el lexer todavia los usa. Se eliminan junto con las reglas de
+ * while/true/false/tipos en el commit de palabras reservadas (P1). */
+terminal WHILE, TRUE, FALSE, TIPO;
+
+/* Relacionales */
+terminal MENOR, MENOR_IGUAL, MAYOR, MAYOR_IGUAL, IGUAL, DIFERENTE;
 
 /* Operadores */
 terminal SUMA, RESTA, DIVISION_ENTERA, DIVISION_DECIMAL, MULTIPLICACION;
@@ -23,23 +36,11 @@ terminal SUMA_OPERANDO, RESTA_OPERANDO;
 terminal ASIGNACION, CONJUNCION, DISYUNCION, NEGACION;
 
 /* Delimitadores */
-terminal FIN_LINEA, ABRIR_INTERROGACION, CERRAR_INTERROGACION;
+terminal FIN_LINEA, COMA, DOS_PUNTOS, ABRIR_INTERROGACION, CERRAR_INTERROGACION;
 terminal ABRIR_INDICE, CERRAR_INDICE, ABRIR_PARENTESIS, CERRAR_PARENTESIS;
 
 /* ---------- No terminales ---------- */
-non terminal inicio, token;
+non terminal inicio;
 
-/* ---------- Gramatica provisional ---------- */
-inicio ::= inicio token
-         | token
-         ;
-
-token ::= ID
-        | CREACION | MAIN | MODULO | POTENCIA | VARIABLE_GLOBAL | VARIABLE_LOCAL
-        | IF | ELSE | ELIF | WHILE | LOOP | SHOW | GET | TRUE | FALSE | TIPO
-        | SUMA | RESTA | DIVISION_ENTERA | DIVISION_DECIMAL | MULTIPLICACION
-        | SUMA_OPERANDO | RESTA_OPERANDO
-        | ASIGNACION | CONJUNCION | DISYUNCION | NEGACION
-        | FIN_LINEA | ABRIR_INTERROGACION | CERRAR_INTERROGACION
-        | ABRIR_INDICE | CERRAR_INDICE | ABRIR_PARENTESIS | CERRAR_PARENTESIS
-        ;
+/* ---------- Produccion minima (la gramatica va en la siguiente fase) ---------- */
+inicio ::= ;
