@@ -8,6 +8,9 @@
  *   3. operadores y simbolos
  *   4. identificador
  *   5. [^] (error) siempre al final
+ *
+ * Estados lexicos:
+ *   COMENTARIO_BLOQUE  dentro de un comentario ¡ ... !
  */
 package compilador;
 
@@ -22,9 +25,27 @@ import java_cup.runtime.Symbol;
 %line
 %column
 
+%xstate COMENTARIO_BLOQUE
+
 %{
+    /* Errores lexicos encontrados, en orden de aparicion (Main los escribe a archivo). */
+    private final java.util.List<String> errores = new java.util.ArrayList<>();
+
+    /* Posicion donde empezo el comentario de bloque abierto (para reportarlo si no se cierra). */
+    private int lineaComentario, columnaComentario;
+
+    public java.util.List<String> getErrores() {
+        return errores;
+    }
+
     private Symbol symbol(int type) {
         return new Symbol(type, yyline + 1, yycolumn + 1, yytext());
+    }
+
+    private void reportarError(String mensaje, int linea, int columna) {
+        String error = "Error lexico en linea " + linea + ", columna " + columna + ": " + mensaje;
+        errores.add(error);
+        System.err.println(error);
     }
 %}
 
@@ -39,7 +60,17 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 
 /* ---------- Comentarios (se ignoran, no generan token) ---------- */
 "|" [^\r\n]*              { /* comentario de una linea */ }
-"¡" [^!]* "!"             { /* comentario de bloque */ }
+"¡"                       { lineaComentario = yyline + 1; columnaComentario = yycolumn + 1;
+                            yybegin(COMENTARIO_BLOQUE); }
+
+<COMENTARIO_BLOQUE> {
+    "!"                   { yybegin(YYINITIAL); }
+    [^!]+                 { /* contenido del comentario */ }
+    <<EOF>>               { reportarError("comentario de bloque sin cerrar (abre con '¡')",
+                                          lineaComentario, columnaComentario);
+                            yybegin(YYINITIAL);
+                            return symbol(sym.EOF); }
+}
 
 /* ---------- Palabras reservadas ---------- */
 "gift"                    { return symbol(sym.CREACION); }
