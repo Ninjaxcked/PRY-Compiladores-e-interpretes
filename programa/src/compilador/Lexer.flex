@@ -53,6 +53,11 @@ import java_cup.runtime.Symbol;
 ENTERO = 0|[1-9][0-9]*
 FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 
+/* char y string estandar: 'a' y "texto", con escapes \n \t \r \0 \\ \' \" */
+ESCAPE = \\[ntr0\\\'\"]
+CARACTER = \'([^\'\\\r\n]|{ESCAPE})\'
+CADENA = \"([^\"\\\r\n]|{ESCAPE})*\"
+
 %%
 
 /* ---------- Espacios ---------- */
@@ -143,6 +148,9 @@ FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
 /* ---------- Literales ---------- */
 {FLOTANTE}                { return symbol(sym.L_FLOTANTE); }
 {ENTERO}                  { return symbol(sym.L_ENTERO); }
+"true" | "false"          { return symbol(sym.L_BOOLEANO); }
+{CARACTER}                { return symbol(sym.L_CHAR); }
+{CADENA}                  { return symbol(sym.L_STRING); }
 
 /* ---------- Identificadores ---------- */
 [a-zA-Z_][a-zA-Z0-9_]*    { return symbol(sym.ID); }
