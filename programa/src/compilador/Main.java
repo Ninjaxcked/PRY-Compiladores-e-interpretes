@@ -8,7 +8,7 @@ import java_cup.runtime.Symbol;
 /**
  * Main - PLANTILLA MINIMA.
  * Entrada: ruta de un archivo fuente (args[0]).
- * Salida: imprime cada token encontrado (tipo, lexema, linea, columna).
+ * Salida: imprime cada token numerado (tipo, lexema, linea, columna) y el total.
  */
 public class Main {
     public static void main(String[] args) throws Exception {

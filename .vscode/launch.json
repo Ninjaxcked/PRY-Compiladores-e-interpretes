@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Main (analizador lexico)",
+            "request": "launch",
+            "mainClass": "compilador.Main",
+            "cwd": "${workspaceFolder}/programa",
+            "args": "pruebas/lexer_tokens.txt",
+            "encoding": "UTF-8"
+        }
+    ]
+}
