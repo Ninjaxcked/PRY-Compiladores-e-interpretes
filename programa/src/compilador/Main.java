@@ -21,7 +21,7 @@ public class Main {
         Symbol s;
         
         int contador = 0;
-        try (FileWriter file = new FileWriter("tokens.txt", true)) {
+        try (FileWriter file = new FileWriter("pruebas/tokens.txt", true)) {
             while ((s = lexer.next_token()).sym != sym.EOF) {
                 file.write(sym.terminalNames[s.sym] + "\t" + s.value + "\t" + s.left + "\t" + s.right + "\n");
                 contador++;
@@ -30,7 +30,7 @@ public class Main {
         } catch (IOException error) { 
             error.printStackTrace();
         }
-        try (FileWriter errors = new FileWriter("errores.txt", true)) {
+        try (FileWriter errors = new FileWriter("pruebas/errores.txt", true)) {
             for(String error : lexer.getErrores())
                 errors.write(error + "\n");
         } catch (IOException error) {
