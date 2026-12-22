@@ -21,11 +21,22 @@ public class Main {
         Symbol s;
         
         int contador = 0;
-        while ((s = lexer.next_token()).sym != sym.EOF) {
-            System.out.println(sym.terminalNames[s.sym] + "\t" + s.value + "\t" + s.left + "\t" + s.right);
-            contador++;
-            System.out.println("Token " + contador + "\t" + sym.terminalNames[s.sym] + "\t" + s.value + "\t" + s.left + "\t" + s.right);
+        try (FileWriter file = new FileWriter("tokens.txt", true)) {
+            while ((s = lexer.next_token()).sym != sym.EOF) {
+                file.write(sym.terminalNames[s.sym] + "\t" + s.value + "\t" + s.left + "\t" + s.right + "\n");
+                contador++;
+                System.out.println("Token " + contador + "\t" + sym.terminalNames[s.sym] + "\t" + s.value + "\t" + s.left + "\t" + s.right);
+            }
+        } catch (IOException error) { 
+            error.printStackTrace();
+        }
+        try (FileWriter errors = new FileWriter("errores.txt", true)) {
+            for(String error : lexer.getErrores())
+                errors.write(error + "\n");
+        } catch (IOException error) {
+            error.printStackTrace();
         }
         System.out.println("Total de tokens: " + contador);
     }
 }
+
