@@ -12,7 +12,7 @@ java -cp lib\java-cup-11b.jar java_cup.Main -destdir $src -parser parser -symbol
 if ($LASTEXITCODE -ne 0) { throw 'Fallo CUP' }
 
 Write-Host '== JFlex: generando Lexer.java =='
-java -jar lib\jflex-full-1.9.1.jar -d $src --nobak "$src\Lexer.flex"
+java -jar lib\jflex-full-1.9.1.jar -d $src --nobak --encoding UTF-8 "$src\Lexer.flex"
 if ($LASTEXITCODE -ne 0) { throw 'Fallo JFlex' }
 
 Write-Host '== javac =='
