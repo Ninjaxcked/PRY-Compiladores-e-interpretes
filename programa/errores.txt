@@ -1,2 +1,0 @@
-Error lexico en linea 4, columna 1: caracter no reconocido '^'
-Error lexico en linea 11, columna 1: caracter no reconocido '@'

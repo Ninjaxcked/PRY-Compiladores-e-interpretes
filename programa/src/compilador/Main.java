@@ -2,15 +2,29 @@ package compilador;
 
 import java.nio.charset.StandardCharsets;
 import java.io.*;
-//import java.io.FileReader;
 import java_cup.runtime.Symbol;
 
 /**
- * Main - PLANTILLA MINIMA.
- * Entrada: ruta de un archivo fuente (args[0]).
- * Salida: imprime cada token numerado (tipo, lexema, linea, columna) y el total.
+ * Main - Clase principal del programa que ejecuta el analizador.
+ * <p>
+ * Recibe como entrada una ruta de un archivo fuente (args[0]) 
+ * ingresado por el usuario. Procesa el contenido con el lexer e imprime
+ * los mismos en el terminal, indicando el tipo, lexema, fila y columna.
+ * <p>
+ * Los tokens se guardan en un archivo llamado "tokens.txt", los 
+ * errores en un archivo llamado "errores.txt", ambos ubicados en 
+ * la carpeta pruebas.
  */
 public class Main {
+    /**
+     * ejecuta el analizador lexico sobre un archivo indicado por
+     * el usuario en la terminal. Si el usuario no indica ninguna ruta
+     * muestra un mensaje con la forma correcta de ejecutar el programa.
+     * @params args - ruta de un archivo fuente (args[0]).
+     * @throws Exception si ocurre un error durante la ejecucion 
+     * del analizador.
+     */
+
     public static void main(String[] args) throws Exception {
         if (args.length < 1) {
             System.out.println("Uso: java compilador.Main <archivo_fuente>");
