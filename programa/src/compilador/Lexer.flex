@@ -38,16 +38,39 @@ import java_cup.runtime.Symbol;
 
     /* Lexema del string que se esta leyendo y posicion de su comilla de apertura. */
     private final StringBuilder cadena = new StringBuilder();
+
+    /* Enteros positivos que guardan la linea y columna de un caracter en especifico */
     private int lineaCadena, columnaCadena;
 
+    /**
+     * Devuelve la lista de errores capturados por el lexer.
+     * La lista contiene mensajes descriptivos del error tipo:
+     * Error lexico en linea #, columna #: mensaje 'caracter'
+     * 
+     * @return una {@link java.utils.List} de cadenas con los 
+     * mensajes de error
+     */
     public java.util.List<String> getErrores() {
         return errores;
     }
 
+    /**
+     * Devuelve el tipo del caracter, su fila, columna y el caracter mismo
+     * @param type - tipo del simbolo
+     * @return un {@link java_cup.runtime.Symbol} con el tipo, linea
+     * columna y el caracter
+     */
     private Symbol symbol(int type) {
         return new Symbol(type, yyline + 1, yycolumn + 1, yytext());
     }
 
+    /**
+     * Registra y muestra en consola un mensaje de error descriptivo
+     * quye incluye la linea, columna y el mensaje en cuestion
+     * @param mensaje - mensaje descriptivo con 
+     * @param linea - linea donde se encuentra el caracter
+     * @param columna - columna donde se encuentra el caracter
+     */
     private void reportarError(String mensaje, int linea, int columna) {
         String error = "Error lexico en linea " + linea + ", columna " + columna + ": " + mensaje;
         errores.add(error);
